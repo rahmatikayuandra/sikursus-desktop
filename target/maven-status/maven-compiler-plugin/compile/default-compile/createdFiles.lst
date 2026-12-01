@@ -8,6 +8,7 @@ view/FormPendaftaranAwal$2.class
 view/PembayaranFrame.class
 dao/KelasDAO.class
 app/UjiValidasi$6.class
+view/ProfilFrame.class
 app/UjiPraktikum7.class
 app/DemoPolymorphism.class
 util/WindowManager.class

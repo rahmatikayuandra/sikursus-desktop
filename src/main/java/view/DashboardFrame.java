@@ -95,6 +95,10 @@ public class DashboardFrame extends JFrame {
         rep.add(rr);
         rep.add(rt);
         rep.add(rtp);
+        
+        JMenu akun = new JMenu("Akun");
+        JMenuItem miProfil = new JMenuItem("Profil Saya");
+        akun.add(miProfil);
 
         JMenu out = new JMenu("Keluar");
         JMenuItem logout = new JMenuItem("Logout");
@@ -106,7 +110,9 @@ public class DashboardFrame extends JFrame {
         bar.add(master);
         bar.add(trx);
         bar.add(rep);
+        bar.add(akun);
         bar.add(out);
+
         setJMenuBar(bar);
 
         miUsers.addActionListener(e -> WindowManager.open(UserFrame.class, UserFrame::new));
@@ -122,6 +128,7 @@ public class DashboardFrame extends JFrame {
         rtp.addActionListener(e -> showPaymentPeriod());
         logout.addActionListener(e -> logout());
         exit.addActionListener(e -> System.exit(0));
+        miProfil.addActionListener(e -> WindowManager.open(ProfilFrame.class,ProfilFrame::new));
 
         miPeserta.setIcon(loadIcon("/icons/peserta.png"));
         miInstruktur.setIcon(loadIcon("/icons/instruktur.png"));
