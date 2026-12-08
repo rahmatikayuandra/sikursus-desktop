@@ -8,6 +8,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import util.LookupItem;
+import javax.swing.table.TableRowSorter;
 
 
 public final class ViewUtil {
@@ -190,6 +191,7 @@ public final class ViewUtil {
         return scroll;
     }
 
+ 
     public static void styleTable(JTable table) {
         table.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         table.setRowHeight(28);
@@ -200,14 +202,40 @@ public final class ViewUtil {
         table.setShowHorizontalLines(true);
         table.setShowVerticalLines(false);
         table.setFillsViewportHeight(true);
+
+        table.setAutoCreateRowSorter(true);
+
         table.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
         table.getTableHeader().setBackground(new Color(230, 241, 252));
         table.getTableHeader().setForeground(TEXT);
         table.getTableHeader().setPreferredSize(new Dimension(20, 31));
+
         DefaultTableCellRenderer renderer = new DefaultTableCellRenderer();
         renderer.setBorder(new EmptyBorder(0, 7, 0, 7));
         table.setDefaultRenderer(Object.class, renderer);
+
+        TableRowSorter<?> sorter =
+                (TableRowSorter<?>) table.getRowSorter();
+
+        for (int i = 0; i < table.getColumnCount(); i++) {
+            if ("Biaya".equalsIgnoreCase(
+                    table.getColumnName(i))) {
+
+                sorter.setComparator(i, (a, b) -> {
+                    long angkaA = Long.parseLong(
+                            a.toString().replaceAll("[^0-9-]", "")
+                    );
+
+                    long angkaB = Long.parseLong(
+                            b.toString().replaceAll("[^0-9-]", "")
+                    );
+
+                    return Long.compare(angkaA, angkaB);
+                });
+            }
+        }
     }
+
 
     public static JLabel note(String text) {
         JLabel label = new JLabel(text);
