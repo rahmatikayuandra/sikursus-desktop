@@ -10,7 +10,8 @@ public class ReportCompiler {
         "laporan_pendaftaran_semua",
         "laporan_pendaftaran",
         "laporan_pembayaran_semua",
-        "laporan_pembayaran"
+        "laporan_pembayaran",
+        "kuitansi_pembayaran"
     };
 
     public static void main(String[] args) throws Exception {

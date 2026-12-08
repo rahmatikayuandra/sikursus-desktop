@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport
+    xmlns="http://jasperreports.sourceforge.net/jasperreports"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+    name="kuitansi_pembayaran"
+    pageWidth="595"
+    pageHeight="842"
+    columnWidth="515"
+    leftMargin="40"
+    rightMargin="40"
+    topMargin="35"
+    bottomMargin="35"
+    whenNoDataType="NoDataSection">
+
+
+    <!-- PARAMETER -->
+    <parameter name="P_ID_PEMBAYARAN" class="java.lang.Integer"/>
+
+    <!-- QUERY: HANYA SATU PEMBAYARAN -->
+    <queryString language="SQL">
+        <![CDATA[
+            SELECT
+                pb.id_pembayaran,
+                pb.tanggal_bayar,
+                pb.nominal,
+                pb.metode,
+                pb.status AS status_pembayaran,
+                ps.nim,
+                ps.nama AS nama_peserta,
+                kls.nama_kelas,
+                krs.nama_kursus
+            FROM pembayaran pb
+            JOIN pendaftaran p
+                ON pb.id_pendaftaran = p.id_pendaftaran
+            JOIN peserta ps
+                ON p.id_peserta = ps.id_peserta
+            JOIN kelas kls
+                ON p.id_kelas = kls.id_kelas
+            JOIN kursus krs
+                ON kls.id_kursus = krs.id_kursus
+            WHERE pb.id_pembayaran = $P{P_ID_PEMBAYARAN}
+        ]]>
+    </queryString>
+
+    <!-- FIELDS -->
+    <field name="id_pembayaran" class="java.lang.Integer"/>
+    <field name="tanggal_bayar" class="java.sql.Date"/>
+    <field name="nominal" class="java.math.BigDecimal"/>
+    <field name="metode" class="java.lang.String"/>
+    <field name="status_pembayaran" class="java.lang.String"/>
+    <field name="nim" class="java.lang.String"/>
+    <field name="nama_peserta" class="java.lang.String"/>
+    <field name="nama_kelas" class="java.lang.String"/>
+    <field name="nama_kursus" class="java.lang.String"/>
+
+    <!-- JUDUL KUITANSI -->
+    <title>
+        <band height="115">
+
+            <staticText>
+                <reportElement x="0" y="5" width="515" height="28"/>
+                <textElement textAlignment="Center">
+                    <font size="19" isBold="true"/>
+                </textElement>
+                <text><![CDATA[SIKURSUS]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="0" y="38" width="515" height="25"/>
+                <textElement textAlignment="Center">
+                    <font size="15" isBold="true"/>
+                </textElement>
+                <text><![CDATA[KUITANSI PEMBAYARAN]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="0" y="68" width="515" height="20"/>
+                <textElement textAlignment="Center">
+                    <font size="10"/>
+                </textElement>
+                <text><![CDATA[Bukti Pembayaran Kursus]]></text>
+            </staticText>
+
+            <line>
+                <reportElement x="0" y="100" width="515" height="1"/>
+            </line>
+
+        </band>
+    </title>
+
+    <!-- DETAIL KUITANSI -->
+    <detail>
+        <band height="330">
+
+            <!-- NOMOR PEMBAYARAN -->
+            <staticText>
+                <reportElement x="0" y="10" width="150" height="24"/>
+                <textElement>
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Nomor Pembayaran]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="155" y="10" width="15" height="24"/>
+                <text><![CDATA[:]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="175" y="10" width="300" height="24"/>
+                <textElement>
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["PB-" + $F{id_pembayaran}]]></textFieldExpression>
+            </textField>
+
+            <!-- NAMA PESERTA -->
+            <staticText>
+                <reportElement x="0" y="50" width="150" height="24"/>
+                <textElement>
+                    <font size="11"/>
+                </textElement>
+                <text><![CDATA[Nama Peserta]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="155" y="50" width="15" height="24"/>
+                <text><![CDATA[:]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="175" y="50" width="300" height="24"/>
+                <textFieldExpression><![CDATA[$F{nama_peserta}]]></textFieldExpression>
+            </textField>
+
+            <!-- NIM -->
+            <staticText>
+                <reportElement x="0" y="85" width="150" height="24"/>
+                <textElement>
+                    <font size="11"/>
+                </textElement>
+                <text><![CDATA[NIM]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="155" y="85" width="15" height="24"/>
+                <text><![CDATA[:]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="175" y="85" width="300" height="24"/>
+                <textFieldExpression><![CDATA[$F{nim}]]></textFieldExpression>
+            </textField>
+
+            <!-- KURSUS -->
+            <staticText>
+                <reportElement x="0" y="120" width="150" height="24"/>
+                <textElement>
+                    <font size="11"/>
+                </textElement>
+                <text><![CDATA[Nama Kursus]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="155" y="120" width="15" height="24"/>
+                <text><![CDATA[:]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="175" y="120" width="300" height="24"/>
+                <textFieldExpression><![CDATA[$F{nama_kursus}]]></textFieldExpression>
+            </textField>
+
+            <!-- KELAS -->
+            <staticText>
+                <reportElement x="0" y="155" width="150" height="24"/>
+                <textElement>
+                    <font size="11"/>
+                </textElement>
+                <text><![CDATA[Nama Kelas]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="155" y="155" width="15" height="24"/>
+                <text><![CDATA[:]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="175" y="155" width="300" height="24"/>
+                <textFieldExpression><![CDATA[$F{nama_kelas}]]></textFieldExpression>
+            </textField>
+
+            <!-- TANGGAL -->
+            <staticText>
+                <reportElement x="0" y="190" width="150" height="24"/>
+                <textElement>
+                    <font size="11"/>
+                </textElement>
+                <text><![CDATA[Tanggal Pembayaran]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="155" y="190" width="15" height="24"/>
+                <text><![CDATA[:]]></text>
+            </staticText>
+
+            <textField pattern="dd-MM-yyyy">
+                <reportElement x="175" y="190" width="300" height="24"/>
+                <textFieldExpression><![CDATA[$F{tanggal_bayar}]]></textFieldExpression>
+            </textField>
+
+            <!-- NOMINAL -->
+            <staticText>
+                <reportElement x="0" y="225" width="150" height="24"/>
+                <textElement>
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Nominal Pembayaran]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="155" y="225" width="15" height="24"/>
+                <text><![CDATA[:]]></text>
+            </staticText>
+
+            <textField pattern="Rp #,##0">
+                <reportElement x="175" y="225" width="300" height="24"/>
+                <textElement>
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{nominal}]]></textFieldExpression>
+            </textField>
+
+            <!-- METODE -->
+            <staticText>
+                <reportElement x="0" y="260" width="150" height="24"/>
+                <textElement>
+                    <font size="11"/>
+                </textElement>
+                <text><![CDATA[Metode Pembayaran]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="155" y="260" width="15" height="24"/>
+                <text><![CDATA[:]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="175" y="260" width="300" height="24"/>
+                <textFieldExpression><![CDATA[$F{metode}]]></textFieldExpression>
+            </textField>
+
+            <!-- STATUS -->
+            <staticText>
+                <reportElement x="0" y="295" width="150" height="24"/>
+                <textElement>
+                    <font size="11"/>
+                </textElement>
+                <text><![CDATA[Status Pembayaran]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="155" y="295" width="15" height="24"/>
+                <text><![CDATA[:]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="175" y="295" width="300" height="24"/>
+                <textElement>
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{status_pembayaran}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+    <!-- FOOTER -->
+    <pageFooter>
+        <band height="45">
+            <line>
+                <reportElement x="0" y="0" width="515" height="1"/>
+            </line>
+
+            <staticText>
+                <reportElement x="0" y="10" width="515" height="20"/>
+                <textElement textAlignment="Center">
+                    <font size="9" isItalic="true"/>
+                </textElement>
+                <text><![CDATA[Terima kasih telah melakukan pembayaran.]]></text>
+            </staticText>
+        </band>
+    </pageFooter>
+
+    <!-- JIKA DATA TIDAK DITEMUKAN -->
+    <noData>
+        <band height="100">
+            <staticText>
+                <reportElement x="0" y="25" width="515" height="30"/>
+                <textElement textAlignment="Center">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Data pembayaran tidak ditemukan.]]></text>
+            </staticText>
+        </band>
+    </noData>
+
+</jasperReport>

@@ -51,10 +51,14 @@ public class PembayaranFrame extends JFrame {
         JButton hapus = ViewUtil.dangerButton("Hapus");
         JButton reset = ViewUtil.neutralButton("Reset");
         JButton semua = ViewUtil.successButton("Cetak Semua");
+        JButton kuitansi = ViewUtil.successButton("Cetak Kuitansi");
         JPanel formBox = new JPanel(new BorderLayout());
         formBox.setBackground(ViewUtil.BG);
         formBox.add(form, BorderLayout.CENTER);
-        formBox.add(ViewUtil.actionPanel(simpan, ubah, hapus, reset, semua), BorderLayout.SOUTH);
+        formBox.add(
+            ViewUtil.actionPanel(simpan, ubah, hapus, reset, semua, kuitansi),
+            BorderLayout.SOUTH
+        );
 
         JButton cari = ViewUtil.updateButton("Cari");
         JButton periode = ViewUtil.successButton("Cetak Periode");
@@ -83,6 +87,8 @@ public class PembayaranFrame extends JFrame {
         reset.addActionListener(e -> clear());
         semua.addActionListener(e -> ReportService.showPembayaranSemua(this));
         periode.addActionListener(e -> period());
+        kuitansi.addActionListener(e -> printReceipt());
+        kuitansi.addActionListener(e -> printKuitansi());
         cari.addActionListener(e -> load(search.getText()));
         search.addActionListener(e -> load(search.getText()));
         table.getSelectionModel().addListSelectionListener(e -> pick());
@@ -141,6 +147,49 @@ public class PembayaranFrame extends JFrame {
             if (a.after(b)) throw new IllegalArgumentException("Tanggal awal tidak boleh setelah tanggal akhir");
             ReportService.showPembayaranPeriode(this, a, b);
         } catch (IllegalArgumentException ex) { JOptionPane.showMessageDialog(this, ex.getMessage()); }
+    }
+    
+    private void printReceipt() {
+        if (selected < 0) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Pilih satu transaksi pembayaran pada tabel terlebih dahulu.",
+                "Peringatan",
+                JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        ReportService.showKuitansiPembayaran(this, selected);
+    }
+    
+    private void printKuitansi() {
+
+        // Memastikan pengguna sudah memilih pembayaran.
+        if (selected < 0) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Pilih data pembayaran terlebih dahulu!",
+                "Peringatan",
+                JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        // Meminta konfirmasi sebelum mencetak kuitansi.
+        int confirm = JOptionPane.showConfirmDialog(
+            this,
+            "Cetak kuitansi pembayaran ID " + selected + "?",
+            "Konfirmasi Cetak Kuitansi",
+            JOptionPane.YES_NO_OPTION
+        );
+
+        if (confirm != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        // Mengirim ID pembayaran ke JasperReports.
+        ReportService.showKuitansiPembayaran(this, selected);
     }
 
     private void clear() {

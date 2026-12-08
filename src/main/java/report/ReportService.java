@@ -27,6 +27,13 @@ public final class ReportService {
     public static void showPendaftaranSemua(Component parent) {
         show(parent, "laporan_pendaftaran_semua", new HashMap<String,Object>());
     }
+    
+    public static void showKuitansiPembayaran(Component parent, int idPembayaran) {
+        Map<String, Object> p = new HashMap<>();
+        p.put("P_ID_PEMBAYARAN", idPembayaran);
+
+        show(parent, "kuitansi_pembayaran", p);
+    }
 
     public static void showPendaftaranById(Component parent, int idPendaftaran) {
         Map<String,Object> p = new HashMap<>();
@@ -61,10 +68,7 @@ public final class ReportService {
         }
     }
 
-    /**
-     * Prioritas membaca .jasper. Jika file compiled belum ada, JRXML dikompilasi
-     * otomatis agar project tetap portable saat dipindahkan ke komputer lain.
-     */
+
     private static JasperReport loadReport(String baseName) throws Exception {
         String compiled = "/report/" + baseName + ".jasper";
         try (InputStream in = ReportService.class.getResourceAsStream(compiled)) {
